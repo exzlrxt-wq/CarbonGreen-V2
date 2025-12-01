@@ -1,38 +1,62 @@
 "use client"
 
-import { useState } from "react"
+import Image from "next/image"
+import { useState, useEffect } from "react"
 import Link from "next/link"
+import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { 
-  Leaf, 
-  Menu, 
+
+import { useAuth } from "@/contexts/AuthContext"
+import {
+  Leaf,
+  Menu,
   X,
   User,
-  LogIn
+  LogIn,
+  LogOut,
+  ChevronDown
 } from "lucide-react"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { user, isAuthenticated, signOut, isLoading } = useAuth()
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20)
+    }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   const navigation = [
     { name: "Home", href: "/" },
+    { name: "Features", href: "#features" },
     { name: "Pricing", href: "#pricing" },
-    { name: "About", href: "#about" },
     { name: "Contact", href: "#contact" },
   ]
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header
+      className={`fixed top-0 z-50 w-full transition-all duration-300 ${scrolled ? "bg-black/50 backdrop-blur-xl border-b border-white/5" : "bg-transparent border-transparent"
+        }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="relative flex h-20 items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <Leaf className="w-5 h-5 text-primary-foreground" />
+          <div className="flex items-center">
+            <Link href="/" className="flex items-center gap-2 group">
+              <div className="relative w-80 h-20 flex items-center justify-start transition-all duration-300 group-hover:scale-105">
+                <Image
+                  src="/logonew.png"
+                  alt="CarbonGreen"
+                  fill
+                  className="object-contain object-left"
+                  priority
+                  unoptimized
+                />
               </div>
-              <span className="text-2xl font-bold text-foreground">CarbonGreen</span>
             </Link>
           </div>
 
@@ -42,37 +66,70 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                onClick={(e) => {
+                  if (item.href.startsWith('#')) {
+                    e.preventDefault()
+                    const element = document.querySelector(item.href)
+                    if (element) {
+                      element.scrollIntoView({ behavior: 'smooth' })
+                    }
+                  }
+                }}
+                className="text-sm font-medium text-metallic-200/80 hover:text-white transition-colors relative group"
               >
                 {item.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-metallic-500 transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
           </nav>
 
-          {/* Desktop Actions */}
+          {/* Actions */}
           <div className="hidden md:flex items-center space-x-4">
-            <ThemeToggle />
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/login">
-                <LogIn className="w-4 h-4 mr-2" />
-                Login
-              </Link>
-            </Button>
-            <Button size="sm" asChild>
-              <Link href="/dashboard">
-                <User className="w-4 h-4 mr-2" />
-                Get Started
-              </Link>
-            </Button>
+            {!isLoading && !isAuthenticated && (
+              <>
+                <Button variant="ghost" size="sm" asChild className="text-metallic-200 hover:text-white hover:bg-white/5">
+                  <Link href="/signin">
+                    <LogIn className="w-4 h-4 mr-2" />
+                    Sign In
+                  </Link>
+                </Button>
+                <Button size="sm" asChild className="bg-metallic-600 hover:bg-metallic-500 text-white border-none shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:shadow-[0_0_25px_rgba(34,197,94,0.5)] transition-all duration-300">
+                  <Link href="/signup">
+                    Get Started
+                  </Link>
+                </Button>
+              </>
+            )}
+            {!isLoading && isAuthenticated && user && (
+              <div className="flex items-center gap-4">
+                <span className="text-sm text-metallic-200/80">
+                  Hi, {user.name}
+                </span>
+                <Button size="sm" asChild className="bg-metallic-600 hover:bg-metallic-500 text-white border-none">
+                  <Link href="/dashboard">
+                    <User className="w-4 h-4 mr-2" />
+                    Dashboard
+                  </Link>
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={signOut}
+                  className="text-metallic-200 hover:text-white hover:bg-white/5"
+                >
+                  <LogOut className="w-4 h-4" />
+                </Button>
+              </div>
+            )}
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center space-x-2">
-            <ThemeToggle />
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center">
             <Button
               variant="ghost"
-              size="sm"
+              size="icon"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="text-white hover:bg-white/5"
             >
               {isMenuOpen ? (
                 <X className="h-6 w-6" />
@@ -82,39 +139,70 @@ export function Header() {
             </Button>
           </div>
         </div>
+      </div>
 
-        {/* Mobile Navigation */}
+      {/* Mobile Navigation */}
+      <AnimatePresence>
         {isMenuOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t">
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-black/90 backdrop-blur-xl border-b border-white/10 overflow-hidden"
+          >
+            <div className="px-4 pt-2 pb-6 space-y-2">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors"
+                  className="block px-4 py-3 text-base font-medium text-metallic-200 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
                 </Link>
               ))}
-              <div className="pt-4 space-y-2">
-                <Button variant="ghost" className="w-full justify-start" asChild>
-                  <Link href="/login">
-                    <LogIn className="w-4 h-4 mr-2" />
-                    Login
-                  </Link>
-                </Button>
-                <Button className="w-full" asChild>
-                  <Link href="/dashboard">
-                    <User className="w-4 h-4 mr-2" />
-                    Get Started
-                  </Link>
-                </Button>
+              <div className="pt-4 space-y-3 border-t border-white/10 mt-4">
+                {!isLoading && !isAuthenticated && (
+                  <>
+                    <Button variant="ghost" className="w-full justify-start text-metallic-200 hover:text-white hover:bg-white/5" asChild>
+                      <Link href="/signin">
+                        <LogIn className="w-4 h-4 mr-2" />
+                        Sign In
+                      </Link>
+                    </Button>
+                    <Button className="w-full bg-metallic-600 hover:bg-metallic-500 text-white border-none" asChild>
+                      <Link href="/signup">
+                        Get Started
+                      </Link>
+                    </Button>
+                  </>
+                )}
+                {!isLoading && isAuthenticated && user && (
+                  <>
+                    <div className="px-4 py-2 text-sm text-metallic-200/60">
+                      Signed in as {user.name}
+                    </div>
+                    <Button className="w-full bg-metallic-600 hover:bg-metallic-500 text-white border-none" asChild>
+                      <Link href="/dashboard">
+                        <User className="w-4 h-4 mr-2" />
+                        Dashboard
+                      </Link>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start text-metallic-200 hover:text-white hover:bg-white/5"
+                      onClick={signOut}
+                    >
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Sign Out
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
-      </div>
+      </AnimatePresence>
     </header>
   )
 }

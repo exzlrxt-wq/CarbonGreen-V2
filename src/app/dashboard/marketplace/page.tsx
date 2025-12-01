@@ -1,471 +1,185 @@
-"use client"
+"use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { 
-  TreePine, 
-  Zap, 
-  Droplets, 
-  Heart,
-  Star,
-  Shield,
-  Globe,
-  Leaf,
-  ShoppingCart,
-  Filter,
-  Search,
-  TrendingUp
-} from "lucide-react"
+import { motion } from "framer-motion";
+import { TiltCard } from "@/components/ui/TiltCard";
+import { Button } from "@/components/ui/button";
+import { ShoppingCart, Star, TreePine, Wind, Sun, Droplets, ArrowRight, Filter } from "lucide-react";
+import { ImageMaskedText } from "@/components/ui/image-masked-text";
 
 export default function MarketplacePage() {
-  const offsetProjects = [
-    {
-      id: 1,
-      name: "REDD+ Amazon Forest Protection - Jari Pará",
-      description: "Protect 1.2M hectares of Amazon rainforest from deforestation through community-based conservation",
-      type: "Forest Conservation",
-      price: 18.50,
-      rating: 4.9,
-      verified: true,
-      impact: "Very High",
-      location: "Pará, Brazil",
-      icon: TreePine,
-      color: "bg-green-600",
-      features: ["VCS Verified", "UN-REDD+ Program", "Indigenous rights", "Biodiversity protection"],
-      co2PerDollar: 0.054,
-      methodology: "VM0007",
-      vintage: "2023",
-      registry: "Verra VCS",
-      co2Available: 125000,
-      co2Retired: 45000,
-      projectDeveloper: "BioCarbon Partners",
-      sdgAlignment: ["Climate Action", "Life on Land", "Reduced Inequalities"]
-    },
-    {
-      id: 2,
-      name: "Wind Power Project - Rajasthan",
-      description: "50MW wind energy project displacing coal-fired electricity in India's grid",
-      type: "Renewable Energy",
-      price: 12.75,
-      rating: 4.7,
-      verified: true,
-      impact: "High",
-      location: "Rajasthan, India",
-      icon: Zap,
-      color: "bg-yellow-500",
-      features: ["Gold Standard certified", "CDM methodology", "Grid integration", "Local employment"],
-      co2PerDollar: 0.078,
-      methodology: "ACM0002",
-      vintage: "2024",
-      registry: "Gold Standard",
-      co2Available: 85000,
-      co2Retired: 32000,
-      projectDeveloper: "ReNew Power",
-      sdgAlignment: ["Affordable Clean Energy", "Climate Action", "Decent Work"]
-    },
-    {
-      id: 3,
-      name: "Ocean Plastic Recovery - Great Pacific Garbage Patch",
-      description: "Remove 1,000 tons of plastic waste from ocean gyres using advanced collection systems",
-      type: "Ocean Conservation",
-      price: 25.00,
-      rating: 4.8,
-      verified: true,
-      impact: "High",
-      location: "North Pacific Ocean",
-      icon: Droplets,
-      color: "bg-blue-600",
-      features: ["Ocean Cleanup certified", "Marine ecosystem restoration", "Plastic recycling", "Research data"],
-      co2PerDollar: 0.04,
-      methodology: "Ocean Plastic Recovery",
-      vintage: "2024",
-      registry: "Ocean Cleanup",
-      co2Available: 15000,
-      co2Retired: 8500,
-      projectDeveloper: "The Ocean Cleanup",
-      sdgAlignment: ["Life Below Water", "Climate Action", "Responsible Consumption"]
-    },
-    {
-      id: 4,
-      name: "Mangrove Restoration - Sundarbans Delta",
-      description: "Restore 500 hectares of mangrove forests in the world's largest delta ecosystem",
-      type: "Wetland Restoration",
-      price: 22.30,
-      rating: 4.8,
-      verified: true,
-      impact: "Very High",
-      location: "Sundarbans, Bangladesh",
-      icon: Heart,
-      color: "bg-emerald-600",
-      features: ["VCS Nature-based", "Coastal protection", "Blue carbon", "Fishery support"],
-      co2PerDollar: 0.045,
-      methodology: "VM0033",
-      vintage: "2023",
-      registry: "Verra VCS",
-      co2Available: 75000,
-      co2Retired: 28000,
-      projectDeveloper: "Wildlife Conservation Society",
-      sdgAlignment: ["Life Below Water", "Climate Action", "Life on Land"]
-    },
-    {
-      id: 5,
-      name: "Solar Farm - Mojave Desert",
-      description: "200MW concentrated solar power plant with thermal storage in California",
-      type: "Renewable Energy",
-      price: 8.90,
-      rating: 4.6,
-      verified: true,
-      impact: "High",
-      location: "California, USA",
-      icon: Zap,
-      color: "bg-orange-500",
-      features: ["CARB certified", "Energy storage", "Grid stability", "Desert restoration"],
-      co2PerDollar: 0.112,
-      methodology: "ACM0002",
-      vintage: "2024",
-      registry: "CARB",
-      co2Available: 180000,
-      co2Retired: 95000,
-      projectDeveloper: "BrightSource Energy",
-      sdgAlignment: ["Affordable Clean Energy", "Climate Action", "Industry Innovation"]
-    },
-    {
-      id: 6,
-      name: "Reforestation - Mount Kenya Watershed",
-      description: "Plant 2M native trees to restore watershed and create community carbon sinks",
-      type: "Reforestation",
-      price: 6.50,
-      rating: 4.5,
-      verified: true,
-      impact: "High",
-      location: "Mount Kenya, Kenya",
-      icon: Leaf,
-      color: "bg-green-700",
-      features: ["Plan Vivo certified", "Community forestry", "Water conservation", "Soil restoration"],
-      co2PerDollar: 0.154,
-      methodology: "Plan Vivo",
-      vintage: "2023",
-      registry: "Plan Vivo",
-      co2Available: 95000,
-      co2Retired: 42000,
-      projectDeveloper: "Green Belt Movement",
-      sdgAlignment: ["Life on Land", "Climate Action", "Clean Water", "No Poverty"]
-    },
-    {
-      id: 7,
-      name: "Direct Air Capture - Orca Plant",
-      description: "World's largest direct air capture facility removing CO₂ directly from atmosphere",
-      type: "Carbon Removal",
-      price: 85.00,
-      rating: 4.9,
-      verified: true,
-      impact: "Very High",
-      location: "Iceland",
-      icon: Shield,
-      color: "bg-purple-600",
-      features: ["Puro Earth certified", "Permanent storage", "Geological sequestration", "Innovation"],
-      co2PerDollar: 0.012,
-      methodology: "Direct Air Capture",
-      vintage: "2024",
-      registry: "Puro Earth",
-      co2Available: 4000,
-      co2Retired: 1200,
-      projectDeveloper: "Climeworks",
-      sdgAlignment: ["Climate Action", "Industry Innovation", "Partnerships"]
-    },
-    {
-      id: 8,
-      name: "Improved Cookstoves - Sub-Saharan Africa",
-      description: "Distribute 50,000 efficient cookstoves reducing deforestation and indoor air pollution",
-      type: "Energy Efficiency",
-      price: 14.20,
-      rating: 4.4,
-      verified: true,
-      impact: "High",
-      location: "Ghana, Nigeria, Kenya",
-      icon: Heart,
-      color: "bg-red-500",
-      features: ["Gold Standard certified", "Health benefits", "Deforestation prevention", "Women empowerment"],
-      co2PerDollar: 0.07,
-      methodology: "AMS-II.G",
-      vintage: "2023",
-      registry: "Gold Standard",
-      co2Available: 65000,
-      co2Retired: 38000,
-      projectDeveloper: "Clean Cooking Alliance",
-      sdgAlignment: ["Good Health", "Gender Equality", "Climate Action", "No Poverty"]
-    }
-  ]
+    const products = [
+        {
+            id: 1,
+            name: "Amazon Rainforest Protection",
+            price: "$25.00",
+            unit: "/ton",
+            rating: 4.8,
+            icon: TreePine,
+            color: "text-emerald-400",
+            bg: "bg-emerald-500/10",
+            border: "border-emerald-500/20",
+            description: "Protect vital biodiversity and support indigenous communities in the Amazon basin."
+        },
+        {
+            id: 2,
+            name: "North Sea Wind Farm",
+            price: "$18.50",
+            unit: "/ton",
+            rating: 4.9,
+            icon: Wind,
+            color: "text-sky-400",
+            bg: "bg-sky-500/10",
+            border: "border-sky-500/20",
+            description: "Support large-scale renewable wind energy generation in the North Sea."
+        },
+        {
+            id: 3,
+            name: "Sahara Solar Project",
+            price: "$22.00",
+            unit: "/ton",
+            rating: 4.7,
+            icon: Sun,
+            color: "text-amber-400",
+            bg: "bg-amber-500/10",
+            border: "border-amber-500/20",
+            description: "Harnessing the power of the desert sun to provide clean energy to local grids."
+        },
+        {
+            id: 4,
+            name: "Pacific Ocean Cleanup",
+            price: "$30.00",
+            unit: "/ton",
+            rating: 4.9,
+            icon: Droplets,
+            color: "text-blue-400",
+            bg: "bg-blue-500/10",
+            border: "border-blue-500/20",
+            description: "Removing plastic waste from the Pacific Ocean and recycling it into sustainable products."
+        },
+    ];
 
-  const categories = [
-    { name: "All Projects", count: 8, icon: Globe },
-    { name: "Forest Conservation", count: 1, icon: TreePine },
-    { name: "Renewable Energy", count: 2, icon: Zap },
-    { name: "Ocean Conservation", count: 1, icon: Droplets },
-    { name: "Reforestation", count: 1, icon: Leaf },
-    { name: "Carbon Removal", count: 1, icon: Shield },
-    { name: "Energy Efficiency", count: 1, icon: Heart },
-    { name: "Wetland Restoration", count: 1, icon: Heart }
-  ]
+    const portfolio = [
+        { name: "Amazon Rainforest Protection", amount: "12 tons", date: "Oct 2024" },
+        { name: "Sahara Solar Project", amount: "5 tons", date: "Sep 2024" },
+    ];
 
-  const myInvestments = [
-    { project: "REDD+ Amazon Forest Protection - Jari Pará", amount: "$185.00", date: "2024-01-15", status: "Active", co2Offset: "10.0 tons" },
-    { project: "Wind Power Project - Rajasthan", amount: "$127.50", date: "2024-01-10", status: "Active", co2Offset: "10.0 tons" },
-    { project: "Solar Farm - Mojave Desert", amount: "$89.00", date: "2024-01-05", status: "Active", co2Offset: "10.0 tons" },
-    { project: "Mangrove Restoration - Sundarbans Delta", amount: "$223.00", date: "2023-12-28", status: "Active", co2Offset: "10.0 tons" },
-    { project: "Reforestation - Mount Kenya Watershed", amount: "$65.00", date: "2023-12-20", status: "Active", co2Offset: "10.0 tons" },
-    { project: "Ocean Plastic Recovery - Great Pacific Garbage Patch", amount: "$250.00", date: "2023-12-15", status: "Completed", co2Offset: "10.0 tons" },
-    { project: "Improved Cookstoves - Sub-Saharan Africa", amount: "$142.00", date: "2023-12-10", status: "Completed", co2Offset: "10.0 tons" },
-    { project: "Direct Air Capture - Orca Plant", amount: "$170.00", date: "2023-11-30", status: "Completed", co2Offset: "2.0 tons" }
-  ]
+    return (
+        <div className="space-y-8">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <ImageMaskedText
+                        text="Marketplace"
+                        imageSrc="/hero-bg.png"
+                        className="text-3xl font-bold mb-2 tracking-tighter"
+                    />
+                    <p className="text-metallic-200/60">Invest in verified carbon offset projects to neutralize your impact.</p>
+                </div>
+                <div className="flex gap-3">
+                    <Button variant="outline" className="border-white/10 hover:bg-white/5 text-metallic-200">
+                        <Filter className="w-4 h-4 mr-2" />
+                        Filter Projects
+                    </Button>
+                    <Button className="bg-metallic-600 hover:bg-metallic-500 text-white border-none">
+                        View All Projects
+                    </Button>
+                </div>
+            </div>
 
-  return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground">Carbon Offset Marketplace</h1>
-          <p className="text-muted-foreground">Invest in verified carbon offset projects to neutralize your emissions</p>
-        </div>
-        <div className="flex items-center space-x-2">
-          <Button variant="outline">
-            <Search className="w-4 h-4 mr-2" />
-            Search
-          </Button>
-          <Button variant="outline">
-            <Filter className="w-4 h-4 mr-2" />
-            Filter
-          </Button>
-        </div>
-      </div>
+            {/* Featured Projects Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {products.map((product, index) => (
+                    <motion.div
+                        key={product.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        className="h-full"
+                    >
+                        <TiltCard className="p-5 glass-card hover:border-metallic-500/30 transition-colors group h-full flex flex-col">
+                            <div className={`w-12 h-12 rounded-xl ${product.bg} ${product.border} border flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                                <product.icon className={`w-6 h-6 ${product.color}`} />
+                            </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Invested</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">$1,247.50</div>
-            <p className="text-xs text-muted-foreground">This year</p>
-          </CardContent>
-        </Card>
+                            <div className="flex-1">
+                                <h3 className="font-semibold text-white mb-2 group-hover:text-metallic-300 transition-colors">{product.name}</h3>
+                                <p className="text-sm text-metallic-200/60 mb-4 line-clamp-2">{product.description}</p>
+                            </div>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">CO₂ Offset</CardTitle>
-            <Leaf className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">87.3 tons</div>
-            <p className="text-xs text-muted-foreground">Neutralized</p>
-          </CardContent>
-        </Card>
+                            <div className="flex items-center gap-1 mb-4">
+                                <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                                <span className="text-sm text-metallic-200">{product.rating}</span>
+                                <span className="text-xs text-metallic-200/40">(120+ reviews)</span>
+                            </div>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Projects</CardTitle>
-            <TreePine className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">5</div>
-            <p className="text-xs text-muted-foreground">Currently supporting</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Impact Score</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">9.2/10</div>
-            <p className="text-xs text-muted-foreground">Environmental impact</p>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Main Content Tabs */}
-      <Tabs defaultValue="projects" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="projects">All Projects</TabsTrigger>
-          <TabsTrigger value="my-investments">My Investments</TabsTrigger>
-          <TabsTrigger value="categories">Categories</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="projects" className="space-y-6">
-          {/* Categories Filter */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <Button key={category.name} variant="outline" size="sm">
-                <category.icon className="w-4 h-4 mr-2" />
-                {category.name} ({category.count})
-              </Button>
-            ))}
-          </div>
-
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {offsetProjects.map((project) => (
-              <Card key={project.id} className="group hover:shadow-lg transition-all duration-300">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <div className={`w-12 h-12 ${project.color} rounded-lg flex items-center justify-center`}>
-                      <project.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                      <span className="text-sm font-medium">{project.rating}</span>
-                    </div>
-                  </div>
-                  <CardTitle className="text-lg">{project.name}</CardTitle>
-                  <CardDescription>{project.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="text-2xl font-bold text-primary">${project.price}</div>
-                      <div className="text-sm text-muted-foreground">per ton CO₂</div>
-                    </div>
-                    <div className="text-right">
-                      <Badge variant={project.impact === "High" ? "default" : "secondary"}>
-                        {project.impact} Impact
-                      </Badge>
-                      {project.verified && (
-                        <div className="flex items-center mt-1">
-                          <Shield className="w-3 h-3 text-green-600 mr-1" />
-                          <span className="text-xs text-green-600">Verified</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Location:</span>
-                      <span className="font-medium">{project.location}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Registry:</span>
-                      <span className="font-medium">{project.registry}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Vintage:</span>
-                      <span className="font-medium">{project.vintage}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Available:</span>
-                      <span className="font-medium">{project.co2Available.toLocaleString()} tons</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Retired:</span>
-                      <span className="font-medium">{project.co2Retired.toLocaleString()} tons</span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="text-sm font-medium">Key Features:</div>
-                    <div className="flex flex-wrap gap-1">
-                      {project.features.map((feature, index) => (
-                        <Badge key={index} variant="outline" className="text-xs">
-                          {feature}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="text-sm font-medium">SDG Alignment:</div>
-                    <div className="flex flex-wrap gap-1">
-                      {project.sdgAlignment.map((sdg, index) => (
-                        <Badge key={index} variant="secondary" className="text-xs">
-                          {sdg}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="text-sm font-medium">Project Developer:</div>
-                    <div className="text-sm text-muted-foreground">{project.projectDeveloper}</div>
-                  </div>
-
-                  <Button className="w-full group-hover:bg-primary/90">
-                    <ShoppingCart className="w-4 h-4 mr-2" />
-                    Invest Now
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </TabsContent>
-
-        <TabsContent value="my-investments" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>My Carbon Offset Investments</CardTitle>
-              <CardDescription>Track your environmental impact investments</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {myInvestments.map((investment, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                        <TreePine className="w-5 h-5 text-green-600" />
-                      </div>
-                      <div>
-                        <div className="font-medium">{investment.project}</div>
-                        <div className="text-sm text-muted-foreground">{investment.date}</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-4">
-                      <div className="text-right">
-                        <div className="font-medium text-primary">{investment.amount}</div>
-                        <div className="text-sm text-muted-foreground">{investment.co2Offset} CO₂</div>
-                        <Badge variant={investment.status === "Active" ? "default" : "secondary"}>
-                          {investment.status}
-                        </Badge>
-                      </div>
-                      <Button variant="outline" size="sm">
-                        View Details
-                      </Button>
-                    </div>
-                  </div>
+                            <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
+                                <div>
+                                    <span className="text-lg font-bold text-white">{product.price}</span>
+                                    <span className="text-xs text-metallic-200/60">{product.unit}</span>
+                                </div>
+                                <Button size="sm" className="bg-white/5 hover:bg-white/10 text-white border border-white/10">
+                                    <ShoppingCart className="w-4 h-4" />
+                                </Button>
+                            </div>
+                        </TiltCard>
+                    </motion.div>
                 ))}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
+            </div>
 
-        <TabsContent value="categories" className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {categories.slice(1).map((category) => (
-              <Card key={category.name} className="group hover:shadow-lg transition-all duration-300">
-                <CardHeader>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <category.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">{category.name}</CardTitle>
-                      <CardDescription>{category.count} projects available</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <Button variant="outline" className="w-full">
-                    View Projects
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </TabsContent>
-      </Tabs>
-    </div>
-  );
+            {/* Portfolio Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <motion.div
+                    className="lg:col-span-2"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
+                >
+                    <TiltCard className="p-6 glass-card h-full">
+                        <div className="flex items-center justify-between mb-6">
+                            <h3 className="text-lg font-semibold text-white">Your Impact Portfolio</h3>
+                            <Button variant="ghost" className="text-metallic-300 hover:text-white p-0 h-auto font-normal">View Full History</Button>
+                        </div>
+                        <div className="space-y-4">
+                            {portfolio.map((item, i) => (
+                                <div key={i} className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5">
+                                    <div className="flex items-center gap-4">
+                                        <div className="p-2 rounded-full bg-metallic-500/20">
+                                            <TreePine className="w-4 h-4 text-metallic-300" />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-medium text-white">{item.name}</h4>
+                                            <p className="text-sm text-metallic-200/60">Purchased in {item.date}</p>
+                                        </div>
+                                    </div>
+                                    <div className="text-right">
+                                        <span className="block font-bold text-white">{item.amount}</span>
+                                        <span className="text-xs text-emerald-400">Active</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </TiltCard>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 }}
+                >
+                    <TiltCard className="p-6 glass-card h-full bg-gradient-to-br from-metallic-600 to-metallic-800 border-none">
+                        <div className="h-full flex flex-col justify-between">
+                            <div>
+                                <h3 className="text-xl font-bold text-white mb-2">Offset Your Entire Year</h3>
+                                <p className="text-metallic-100/80 text-sm mb-6">Calculate and offset your total annual carbon footprint in one click.</p>
+                                <div className="text-3xl font-bold text-white mb-1">12.5 tons</div>
+                                <div className="text-sm text-metallic-200 mb-6">Estimated annual emissions</div>
+                            </div>
+                            <Button className="w-full bg-white text-metallic-900 hover:bg-metallic-100 font-semibold">
+                                Offset Now <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                        </div>
+                    </TiltCard>
+                </motion.div>
+            </div>
+        </div>
+    );
 }

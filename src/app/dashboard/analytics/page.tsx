@@ -1,410 +1,226 @@
-"use client"
+"use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { 
-  TrendingUp, 
-  TrendingDown, 
-  BarChart3, 
-  PieChart, 
-  Calendar,
-  Download,
-  Filter,
-  RefreshCw
-} from "lucide-react"
+import { motion } from "framer-motion";
+import { TiltCard } from "@/components/ui/TiltCard";
+import { Button } from "@/components/ui/button";
+import { Download, Filter, Calendar, TrendingUp, MapPin, Info } from "lucide-react";
+import { ImageMaskedText } from "@/components/ui/image-masked-text";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  AreaChart,
+  Area,
+  Legend
+} from "recharts";
 
-export default function Analytics() {
-  const yearlyData = [
-    { month: "Jan", footprint: 15.2, target: 12.0, offset: 2.1 },
-    { month: "Feb", footprint: 14.8, target: 12.0, offset: 1.8 },
-    { month: "Mar", footprint: 13.9, target: 12.0, offset: 2.3 },
-    { month: "Apr", footprint: 13.1, target: 12.0, offset: 1.9 },
-    { month: "May", footprint: 12.7, target: 12.0, offset: 2.5 },
-    { month: "Jun", footprint: 12.4, target: 12.0, offset: 2.2 },
-  ]
+export default function AnalyticsPage() {
+  const scopeData = [
+    { name: "Scope 1", value: 35, color: "#f43f5e", description: "Direct emissions" },
+    { name: "Scope 2", value: 45, color: "#f97316", description: "Indirect energy emissions" },
+    { name: "Scope 3", value: 20, color: "#eab308", description: "Value chain emissions" },
+  ];
 
-  const categoryBreakdown = [
-    { category: "Transportation", value: 5.6, percentage: 45, trend: -12, color: "bg-chart-1" },
-    { category: "Energy", value: 3.7, percentage: 30, trend: -8, color: "bg-chart-2" },
-    { category: "Food", value: 1.9, percentage: 15, trend: -5, color: "bg-chart-3" },
-    { category: "Waste", value: 0.8, percentage: 6, trend: -15, color: "bg-chart-4" },
-    { category: "Other", value: 0.4, percentage: 4, trend: -3, color: "bg-chart-5" },
-  ]
+  const monthlyData = [
+    { month: "Jan", value: 65 },
+    { month: "Feb", value: 59 },
+    { month: "Mar", value: 80 },
+    { month: "Apr", value: 81 },
+    { month: "May", value: 56 },
+    { month: "Jun", value: 55 },
+    { month: "Jul", value: 40 },
+  ];
 
-  const comparisonData = [
-    { metric: "Your Average", value: "12.4 tons", trend: -8.2, color: "text-primary" },
-    { metric: "Industry Average", value: "18.7 tons", trend: -2.1, color: "text-muted-foreground" },
-    { metric: "National Average", value: "16.2 tons", trend: -1.5, color: "text-muted-foreground" },
-    { metric: "Global Average", value: "4.8 tons", trend: 0.8, color: "text-muted-foreground" },
-  ]
+  const regionalData = [
+    { region: "North America", value: 45, color: "#3b82f6" },
+    { region: "Europe", value: 30, color: "#6366f1" },
+    { region: "Asia Pacific", value: 15, color: "#8b5cf6" },
+    { region: "Latin America", value: 10, color: "#a855f7" },
+  ];
+
+  const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-black/80 backdrop-blur-md border border-white/10 p-3 rounded-lg shadow-xl">
+          <p className="text-white font-medium text-sm">{label}</p>
+          <p className="text-emerald-400 text-sm font-bold">
+            {payload[0].value} {payload[0].unit || "%"}
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-    <div>
-          <h1 className="text-3xl font-bold text-foreground">Analytics</h1>
-          <p className="text-muted-foreground">Detailed insights into your carbon footprint trends and patterns</p>
-      </div>
-        <div className="flex items-center space-x-2">
-          <Button variant="outline" size="sm">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <ImageMaskedText
+            text="Analytics"
+            imageSrc="/hero-bg.png"
+            className="text-3xl font-bold mb-2 tracking-tighter"
+          />
+          <p className="text-metallic-200/60">Detailed breakdown of your carbon footprint and trends.</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="outline" className="border-white/10 hover:bg-white/5 text-metallic-200">
+            <Calendar className="w-4 h-4 mr-2" />
+            Last 30 Days
+          </Button>
+          <Button variant="outline" className="border-white/10 hover:bg-white/5 text-metallic-200">
             <Filter className="w-4 h-4 mr-2" />
             Filter
           </Button>
-          <Button variant="outline" size="sm">
+          <Button className="bg-metallic-600 hover:bg-metallic-500 text-white border-none">
             <Download className="w-4 h-4 mr-2" />
-            Export
-          </Button>
-          <Button variant="outline" size="sm">
-            <RefreshCw className="w-4 h-4 mr-2" />
-            Refresh
+            Export Data
           </Button>
         </div>
       </div>
 
-      {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Emissions</CardTitle>
-            <BarChart3 className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">74.6 tons</div>
-            <p className="text-xs text-muted-foreground">
-              <span className="text-green-600 flex items-center">
-                <TrendingDown className="w-3 h-3 mr-1" />
-                -12.5% from last year
-              </span>
-            </p>
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Emissions by Scope */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <TiltCard className="p-6 h-full glass-card flex flex-col">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-lg font-semibold text-white">Emissions by Scope</h3>
+              <div className="p-2 bg-white/5 rounded-lg">
+                <TrendingUp className="w-4 h-4 text-metallic-300" />
+              </div>
+            </div>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Average Monthly</CardTitle>
-            <Calendar className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">12.4 tons</div>
-            <p className="text-xs text-muted-foreground">
-              <span className="text-green-600 flex items-center">
-                <TrendingDown className="w-3 h-3 mr-1" />
-                -8.2% vs target
-              </span>
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Offset Projects</CardTitle>
-            <PieChart className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">13.8 tons</div>
-            <p className="text-xs text-muted-foreground">
-              <span className="text-green-600 flex items-center">
-                <TrendingUp className="w-3 h-3 mr-1" />
-                +18.5% this year
-              </span>
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Efficiency Score</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">87%</div>
-            <p className="text-xs text-muted-foreground">
-              <span className="text-green-600 flex items-center">
-                <TrendingUp className="w-3 h-3 mr-1" />
-                +5.2% improvement
-              </span>
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Main Analytics Tabs */}
-      <Tabs defaultValue="trends" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="trends">Trends</TabsTrigger>
-          <TabsTrigger value="breakdown">Breakdown</TabsTrigger>
-          <TabsTrigger value="comparison">Comparison</TabsTrigger>
-          <TabsTrigger value="forecasting">Forecasting</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="trends" className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Monthly Trends Chart */}
-            <Card className="lg:col-span-2">
-              <CardHeader>
-                <CardTitle>Monthly Carbon Footprint Trends</CardTitle>
-                <CardDescription>Your emissions vs targets over the past 6 months</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="h-80 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-3 h-3 bg-primary rounded-full"></div>
-                        <span className="text-sm">Actual Footprint</span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <div className="w-3 h-3 bg-chart-2 rounded-full"></div>
-                        <span className="text-sm">Target</span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <div className="w-3 h-3 bg-chart-3 rounded-full"></div>
-                        <span className="text-sm">Offsets</span>
-                      </div>
-          </div>
-        </div>
-
-                  <div className="h-64 bg-muted rounded-lg p-4 flex items-end justify-between">
-                    {yearlyData.map((item, index) => (
-                      <div key={item.month} className="flex flex-col items-center space-y-2">
-                        <div className="flex flex-col items-center space-y-1">
-                          <div 
-                            className="w-8 bg-primary rounded-t"
-                            style={{ height: `${(item.footprint / 16) * 100}%` }}
-                          ></div>
-                          <div 
-                            className="w-8 bg-chart-2 rounded-t"
-                            style={{ height: `${(item.target / 16) * 100}%` }}
-                          ></div>
-                          <div 
-                            className="w-8 bg-chart-3 rounded-t"
-                            style={{ height: `${(item.offset / 16) * 100}%` }}
-                          ></div>
-                        </div>
-                        <span className="text-xs text-muted-foreground">{item.month}</span>
-                      </div>
+            <div className="flex-1 min-h-[300px] relative">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={scopeData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={60}
+                    outerRadius={80}
+                    paddingAngle={5}
+                    dataKey="value"
+                  >
+                    {scopeData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} stroke="rgba(0,0,0,0.2)" />
                     ))}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
+                  </Pie>
+                  <Tooltip content={<CustomTooltip />} />
+                  <Legend
+                    verticalAlign="bottom"
+                    height={36}
+                    iconType="circle"
+                    formatter={(value, entry: any) => (
+                      <span className="text-metallic-200 text-sm ml-1">{value}</span>
+                    )}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
 
-        <TabsContent value="breakdown" className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Category Breakdown */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Emission Sources Breakdown</CardTitle>
-                <CardDescription>Detailed breakdown by category with trends</CardDescription>
-              </CardHeader>
-              <CardContent>
-          <div className="space-y-4">
-                  {categoryBreakdown.map((item) => (
-                    <div key={item.category} className="space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm font-medium">{item.category}</span>
-                        <div className="flex items-center space-x-2">
-                          <span className="text-sm text-muted-foreground">
-                            {item.value} tons ({item.percentage}%)
-                          </span>
-                          <Badge variant={item.trend < 0 ? "default" : "destructive"} className="text-xs">
-                            {item.trend > 0 ? "+" : ""}{item.trend}%
-                          </Badge>
+              {/* Center Text */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none pb-8">
+                <div className="text-center">
+                  <span className="text-3xl font-bold text-white">100%</span>
+                  <p className="text-xs text-metallic-200/60">Total</p>
+                </div>
               </div>
             </div>
-                      <div className="w-full bg-secondary rounded-full h-2">
-                        <div 
-                          className={`${item.color} h-2 rounded-full transition-all duration-500`}
-                          style={{ width: `${item.percentage}%` }}
-                        ></div>
+
+            <div className="mt-4 p-4 bg-white/5 rounded-xl border border-white/10">
+              <p className="text-sm text-metallic-200/80 leading-relaxed flex gap-2">
+                <Info className="w-4 h-4 text-metallic-400 shrink-0 mt-0.5" />
+                <span>
+                  Scope 2 emissions have decreased by <strong>12%</strong> compared to last month, largely due to the switch to renewable energy sources.
+                </span>
+              </p>
+            </div>
+          </TiltCard>
+        </motion.div>
+
+        {/* Regional Breakdown */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+        >
+          <TiltCard className="p-6 h-full glass-card flex flex-col">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-semibold text-white">Regional Breakdown</h3>
+              <div className="p-2 bg-white/5 rounded-lg">
+                <MapPin className="w-4 h-4 text-metallic-300" />
               </div>
             </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
 
-            {/* Efficiency Metrics */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Efficiency Metrics</CardTitle>
-                <CardDescription>Key performance indicators for sustainability</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Carbon Intensity</span>
-                      <span className="font-medium">0.8 kg CO₂/$</span>
-                    </div>
-                    <div className="w-full bg-secondary rounded-full h-2">
-                      <div className="bg-chart-1 h-2 rounded-full" style={{ width: '80%' }}></div>
-                    </div>
-                    <div className="text-xs text-muted-foreground">Below industry average</div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Offset Rate</span>
-                      <span className="font-medium">18.5%</span>
-                    </div>
-                    <div className="w-full bg-secondary rounded-full h-2">
-                      <div className="bg-chart-2 h-2 rounded-full" style={{ width: '18.5%' }}></div>
-                    </div>
-                    <div className="text-xs text-muted-foreground">Above recommended 15%</div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Reduction Rate</span>
-                      <span className="font-medium">12.5%</span>
-                    </div>
-                    <div className="w-full bg-secondary rounded-full h-2">
-                      <div className="bg-chart-3 h-2 rounded-full" style={{ width: '75%' }}></div>
-                    </div>
-                    <div className="text-xs text-muted-foreground">On track for 15% target</div>
-                  </div>
-            </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="comparison" className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Benchmark Comparison */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Benchmark Comparison</CardTitle>
-                <CardDescription>How you compare to industry and global averages</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {comparisonData.map((item) => (
-                    <div key={item.metric} className="flex items-center justify-between p-3 border rounded-lg">
-                      <div>
-                        <div className="font-medium">{item.metric}</div>
-                        <div className={`text-sm ${item.color}`}>{item.value}</div>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Badge variant={item.trend < 0 ? "default" : "destructive"} className="text-xs">
-                          {item.trend > 0 ? "+" : ""}{item.trend}%
-                        </Badge>
-                        {item.trend < 0 ? (
-                          <TrendingDown className="w-4 h-4 text-green-600" />
-                        ) : (
-                          <TrendingUp className="w-4 h-4 text-red-600" />
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Performance Score */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Performance Score</CardTitle>
-                <CardDescription>Overall sustainability performance rating</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <div className="text-4xl font-bold text-primary mb-2">87/100</div>
-                    <div className="text-sm text-muted-foreground">Excellent Performance</div>
-        </div>
-
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span>Emission Reduction</span>
-                        <span>92/100</span>
-                      </div>
-                      <div className="w-full bg-secondary rounded-full h-2">
-                        <div className="bg-chart-1 h-2 rounded-full" style={{ width: '92%' }}></div>
-            </div>
+            <div className="flex-1 min-h-[300px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={regionalData}
+                  layout="vertical"
+                  margin={{ top: 5, right: 30, left: 40, bottom: 5 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false} />
+                  <XAxis type="number" hide />
+                  <YAxis
+                    dataKey="region"
+                    type="category"
+                    tick={{ fill: '#a5d6a7', fontSize: 12 }}
+                    width={100}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    cursor={{ fill: 'rgba(255,255,255,0.05)' }}
+                    content={<CustomTooltip />}
+                  />
+                  <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={32}>
+                    {regionalData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
             </div>
 
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span>Offset Investment</span>
-                        <span>85/100</span>
+            {/* Monthly Trends Mini-Chart */}
+            <div className="mt-8 pt-6 border-t border-white/10">
+              <h4 className="text-sm font-medium text-metallic-200 mb-4">Monthly Emission Trends</h4>
+              <div className="h-40 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={monthlyData}>
+                    <defs>
+                      <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#388e3c" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="#388e3c" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <Tooltip content={<CustomTooltip />} />
+                    <Area
+                      type="monotone"
+                      dataKey="value"
+                      stroke="#4caf50"
+                      strokeWidth={2}
+                      fillOpacity={1}
+                      fill="url(#colorValue)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
             </div>
-                      <div className="w-full bg-secondary rounded-full h-2">
-                        <div className="bg-chart-2 h-2 rounded-full" style={{ width: '85%' }}></div>
-            </div>
-          </div>
-
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span>Data Accuracy</span>
-                        <span>95/100</span>
-                      </div>
-                      <div className="w-full bg-secondary rounded-full h-2">
-                        <div className="bg-chart-3 h-2 rounded-full" style={{ width: '95%' }}></div>
-        </div>
+          </TiltCard>
+        </motion.div>
       </div>
-
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span>Goal Achievement</span>
-                        <span>78/100</span>
-                </div>
-                      <div className="w-full bg-secondary rounded-full h-2">
-                        <div className="bg-chart-4 h-2 rounded-full" style={{ width: '78%' }}></div>
-                </div>
-              </div>
-            </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="forecasting" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Carbon Footprint Forecasting</CardTitle>
-              <CardDescription>Predictive analysis based on current trends and patterns</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="text-center p-4 border rounded-lg">
-                    <div className="text-2xl font-bold text-primary mb-1">10.8 tons</div>
-                    <div className="text-sm text-muted-foreground">Next Month Forecast</div>
-                    <div className="text-xs text-green-600 mt-1">-12.9% improvement</div>
-                  </div>
-                  <div className="text-center p-4 border rounded-lg">
-                    <div className="text-2xl font-bold text-primary mb-1">9.2 tons</div>
-                    <div className="text-sm text-muted-foreground">3-Month Forecast</div>
-                    <div className="text-xs text-green-600 mt-1">-25.8% improvement</div>
-                  </div>
-                  <div className="text-center p-4 border rounded-lg">
-                    <div className="text-2xl font-bold text-primary mb-1">7.5 tons</div>
-                    <div className="text-sm text-muted-foreground">6-Month Forecast</div>
-                    <div className="text-xs text-green-600 mt-1">-39.5% improvement</div>
-                  </div>
-                </div>
-
-                <div className="h-64 bg-muted rounded-lg p-4 flex items-end justify-between">
-                  {/* Forecast chart placeholder */}
-                  <div className="text-center text-muted-foreground">
-                    <BarChart3 className="w-12 h-12 mx-auto mb-2" />
-                    <div>Forecast visualization will be displayed here</div>
-              </div>
-            </div>
-          </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
     </div>
   );
 }

@@ -1,24 +1,28 @@
 "use client"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { motion } from "framer-motion"
+import { TiltCard } from "@/components/ui/TiltCard"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { 
-  Users, 
-  Plus, 
-  Settings, 
-  TrendingUp, 
-  Award, 
+import {
+  Users,
+  Plus,
+  Settings,
+  TrendingUp,
+  Award,
   Calendar,
   Mail,
   UserPlus,
   Crown,
   Shield,
   Leaf,
-  BarChart3
+  BarChart3,
+  Trophy,
+  Target
 } from "lucide-react"
+import { ImageMaskedText } from "@/components/ui/image-masked-text"
 
 export default function TeamsPage() {
   const myTeams = [
@@ -91,17 +95,21 @@ export default function TeamsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Teams</h1>
-          <p className="text-muted-foreground">Collaborate with your team to track and reduce carbon emissions together</p>
+          <ImageMaskedText
+            text="Teams"
+            imageSrc="/hero-bg.png"
+            className="text-3xl font-bold mb-2 tracking-tighter"
+          />
+          <p className="text-metallic-200/60">Collaborate with your team to track and reduce carbon emissions together.</p>
         </div>
         <div className="flex items-center space-x-2">
-          <Button variant="outline">
+          <Button variant="outline" className="border-white/10 hover:bg-white/5 text-metallic-200">
             <Mail className="w-4 h-4 mr-2" />
             Invitations
           </Button>
-          <Button>
+          <Button className="bg-metallic-600 hover:bg-metallic-500 text-white border-none">
             <Plus className="w-4 h-4 mr-2" />
             Create Team
           </Button>
@@ -110,284 +118,324 @@ export default function TeamsPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">My Teams</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">{myTeams.length}</div>
-            <p className="text-xs text-muted-foreground">Active teams</p>
-          </CardContent>
-        </Card>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+          <TiltCard className="p-6 glass-card">
+            <div className="flex justify-between items-start mb-4">
+              <div className="p-3 rounded-xl bg-blue-500/10 text-blue-400">
+                <Users className="w-6 h-6" />
+              </div>
+            </div>
+            <div>
+              <p className="text-sm text-metallic-200/60">My Teams</p>
+              <h3 className="text-2xl font-bold text-white mt-1">{myTeams.length}</h3>
+              <p className="text-xs text-metallic-200/40 mt-1">Active teams</p>
+            </div>
+          </TiltCard>
+        </motion.div>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Members</CardTitle>
-            <UserPlus className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">9</div>
-            <p className="text-xs text-muted-foreground">Across all teams</p>
-          </CardContent>
-        </Card>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          <TiltCard className="p-6 glass-card">
+            <div className="flex justify-between items-start mb-4">
+              <div className="p-3 rounded-xl bg-purple-500/10 text-purple-400">
+                <UserPlus className="w-6 h-6" />
+              </div>
+            </div>
+            <div>
+              <p className="text-sm text-metallic-200/60">Total Members</p>
+              <h3 className="text-2xl font-bold text-white mt-1">9</h3>
+              <p className="text-xs text-metallic-200/40 mt-1">Across all teams</p>
+            </div>
+          </TiltCard>
+        </motion.div>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">CO₂ Saved</CardTitle>
-            <Leaf className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">3.9 tons</div>
-            <p className="text-xs text-muted-foreground">This month</p>
-          </CardContent>
-        </Card>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+          <TiltCard className="p-6 glass-card">
+            <div className="flex justify-between items-start mb-4">
+              <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400">
+                <Leaf className="w-6 h-6" />
+              </div>
+            </div>
+            <div>
+              <p className="text-sm text-metallic-200/60">CO₂ Saved</p>
+              <h3 className="text-2xl font-bold text-white mt-1">3.9 tons</h3>
+              <p className="text-xs text-metallic-200/40 mt-1">This month</p>
+            </div>
+          </TiltCard>
+        </motion.div>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Team Rank</CardTitle>
-            <Award className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">#1</div>
-            <p className="text-xs text-muted-foreground">Green Office Initiative</p>
-          </CardContent>
-        </Card>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+          <TiltCard className="p-6 glass-card">
+            <div className="flex justify-between items-start mb-4">
+              <div className="p-3 rounded-xl bg-amber-500/10 text-amber-400">
+                <Trophy className="w-6 h-6" />
+              </div>
+            </div>
+            <div>
+              <p className="text-sm text-metallic-200/60">Team Rank</p>
+              <h3 className="text-2xl font-bold text-white mt-1">#1</h3>
+              <p className="text-xs text-metallic-200/40 mt-1">Green Office Initiative</p>
+            </div>
+          </TiltCard>
+        </motion.div>
       </div>
 
       {/* Main Content Tabs */}
       <Tabs defaultValue="my-teams" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="my-teams">My Teams</TabsTrigger>
-          <TabsTrigger value="invitations">Invitations</TabsTrigger>
-          <TabsTrigger value="leaderboard">Leaderboard</TabsTrigger>
-          <TabsTrigger value="discover">Discover</TabsTrigger>
+        <TabsList className="bg-white/5 border border-white/10 p-1">
+          <TabsTrigger value="my-teams" className="data-[state=active]:bg-metallic-600 data-[state=active]:text-white">My Teams</TabsTrigger>
+          <TabsTrigger value="invitations" className="data-[state=active]:bg-metallic-600 data-[state=active]:text-white">Invitations</TabsTrigger>
+          <TabsTrigger value="leaderboard" className="data-[state=active]:bg-metallic-600 data-[state=active]:text-white">Leaderboard</TabsTrigger>
+          <TabsTrigger value="discover" className="data-[state=active]:bg-metallic-600 data-[state=active]:text-white">Discover</TabsTrigger>
         </TabsList>
 
         <TabsContent value="my-teams" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {myTeams.map((team) => (
-              <Card key={team.id} className="group hover:shadow-lg transition-all duration-300">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <Avatar className="w-12 h-12">
+            {myTeams.map((team, index) => (
+              <motion.div
+                key={team.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <TiltCard className="p-6 glass-card h-full group hover:border-metallic-500/30 transition-colors">
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center space-x-4">
+                      <Avatar className="w-14 h-14 border-2 border-metallic-500/20">
                         <AvatarImage src={team.avatar} />
-                        <AvatarFallback>{team.name.charAt(0)}</AvatarFallback>
+                        <AvatarFallback className="bg-metallic-900 text-metallic-200">{team.name.charAt(0)}</AvatarFallback>
                       </Avatar>
                       <div>
-                        <CardTitle className="text-lg">{team.name}</CardTitle>
-                        <CardDescription>{team.description}</CardDescription>
+                        <h3 className="text-lg font-bold text-white group-hover:text-metallic-300 transition-colors">{team.name}</h3>
+                        <p className="text-sm text-metallic-200/60 line-clamp-1">{team.description}</p>
                       </div>
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <Badge variant={team.role === "Admin" ? "default" : "secondary"}>
+                    <div className="flex flex-col items-end gap-2">
+                      <Badge variant="outline" className={`
+                        ${team.role === "Admin" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" : "bg-blue-500/10 text-blue-400 border-blue-500/20"}
+                      `}>
                         {team.role === "Admin" ? <Crown className="w-3 h-3 mr-1" /> : <Shield className="w-3 h-3 mr-1" />}
                         {team.role}
                       </Badge>
-                      <Button variant="outline" size="sm">
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-metallic-200 hover:text-white hover:bg-white/10">
                         <Settings className="w-4 h-4" />
                       </Button>
                     </div>
                   </div>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {/* Progress */}
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Monthly Goal Progress</span>
-                      <span>{team.currentProgress}/{team.monthlyGoal} tons</span>
-                    </div>
-                    <div className="w-full bg-secondary rounded-full h-2">
-                      <div 
-                        className="bg-primary h-2 rounded-full transition-all duration-500"
-                        style={{ width: `${(team.currentProgress / team.monthlyGoal) * 100}%` }}
-                      ></div>
-                    </div>
-                  </div>
 
-                  {/* Members */}
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Team Members</span>
-                      <span>{team.members} members</span>
+                  <div className="space-y-6">
+                    {/* Progress */}
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-metallic-200">Monthly Goal Progress</span>
+                        <span className="text-white font-medium">{team.currentProgress}/{team.monthlyGoal} tons</span>
+                      </div>
+                      <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${(team.currentProgress / team.monthlyGoal) * 100}%` }}
+                          transition={{ duration: 1, delay: 0.5 }}
+                          className="h-full bg-gradient-to-r from-metallic-600 to-metallic-400"
+                        />
+                      </div>
                     </div>
-                    <div className="flex -space-x-2">
-                      {team.membersList.slice(0, 4).map((member, index) => (
-                        <Avatar key={index} className="w-8 h-8 border-2 border-background">
-                          <AvatarImage src={member.avatar} />
-                          <AvatarFallback className="text-xs">{member.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                      ))}
-                      {team.members > 4 && (
-                        <div className="w-8 h-8 rounded-full bg-muted border-2 border-background flex items-center justify-center text-xs font-medium">
-                          +{team.members - 4}
+
+                    {/* Members */}
+                    <div className="space-y-3">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-metallic-200">Team Members</span>
+                        <span className="text-metallic-200/60">{team.members} members</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex -space-x-3">
+                          {team.membersList.slice(0, 4).map((member, i) => (
+                            <Avatar key={i} className="w-9 h-9 border-2 border-black">
+                              <AvatarImage src={member.avatar} />
+                              <AvatarFallback className="bg-metallic-800 text-xs text-metallic-200">{member.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                          ))}
+                          {team.members > 4 && (
+                            <div className="w-9 h-9 rounded-full bg-metallic-900 border-2 border-black flex items-center justify-center text-xs font-medium text-white">
+                              +{team.members - 4}
+                            </div>
+                          )}
                         </div>
-                      )}
+                        <Button variant="ghost" size="sm" className="text-metallic-300 hover:text-white hover:bg-white/5 -mr-2">
+                          <UserPlus className="w-4 h-4 mr-2" />
+                          Invite
+                        </Button>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Achievements */}
-                  <div className="space-y-2">
-                    <div className="text-sm font-medium">Recent Achievements</div>
-                    <div className="flex flex-wrap gap-1">
-                      {team.achievements.map((achievement, index) => (
-                        <Badge key={index} variant="outline" className="text-xs">
-                          <Award className="w-3 h-3 mr-1" />
-                          {achievement}
-                        </Badge>
-                      ))}
+                    {/* Achievements */}
+                    <div className="pt-4 border-t border-white/5">
+                      <div className="text-sm font-medium text-metallic-200 mb-3">Recent Achievements</div>
+                      <div className="flex flex-wrap gap-2">
+                        {team.achievements.map((achievement, i) => (
+                          <div key={i} className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/5 text-xs text-metallic-100">
+                            <Award className="w-3 h-3 text-yellow-400" />
+                            {achievement}
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between pt-4 border-t">
-                    <div className="text-sm text-muted-foreground">
-                      {team.co2Saved} tons CO₂ saved this month
-                    </div>
-                    <Button variant="outline" size="sm">
-                      View Details
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                </TiltCard>
+              </motion.div>
             ))}
           </div>
         </TabsContent>
 
         <TabsContent value="invitations" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Team Invitations</CardTitle>
-              <CardDescription>Pending invitations to join teams</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {teamInvitations.map((invitation) => (
-                  <div key={invitation.id} className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                        <Users className="w-5 h-5 text-primary" />
+          <TiltCard className="p-6 glass-card">
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-white">Team Invitations</h3>
+              <p className="text-metallic-200/60 text-sm">Pending invitations to join teams.</p>
+            </div>
+            <div className="space-y-4">
+              {teamInvitations.map((invitation, i) => (
+                <motion.div
+                  key={invitation.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5 hover:bg-white/10 transition-colors"
+                >
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-metallic-500/10 rounded-xl flex items-center justify-center">
+                      <Users className="w-6 h-6 text-metallic-300" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-white">{invitation.teamName}</div>
+                      <div className="text-sm text-metallic-200/60 mt-0.5">
+                        Invited by <span className="text-white">{invitation.inviter}</span> • {invitation.role}
                       </div>
-                      <div>
-                        <div className="font-medium">{invitation.teamName}</div>
-                        <div className="text-sm text-muted-foreground">
-                          Invited by {invitation.inviter} • {invitation.role}
-                        </div>
-                        <div className="text-xs text-muted-foreground mt-1">
-                          {invitation.message}
-                        </div>
+                      <div className="text-xs text-metallic-200/40 mt-1 italic">
+                        "{invitation.message}"
                       </div>
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <div className="text-right">
-                        <div className="text-xs text-muted-foreground">
-                          Expires {invitation.expires}
-                        </div>
-                      </div>
-                      <Button variant="outline" size="sm">
+                  </div>
+                  <div className="flex flex-col items-end gap-2">
+                    <span className="text-xs text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full">
+                      Expires {invitation.expires}
+                    </span>
+                    <div className="flex items-center gap-2 mt-1">
+                      <Button variant="ghost" size="sm" className="text-rose-400 hover:text-rose-300 hover:bg-rose-500/10">
                         Decline
                       </Button>
-                      <Button size="sm">
+                      <Button size="sm" className="bg-metallic-600 hover:bg-metallic-500 text-white border-none">
                         Accept
                       </Button>
                     </div>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+                </motion.div>
+              ))}
+            </div>
+          </TiltCard>
         </TabsContent>
 
         <TabsContent value="leaderboard" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Team Leaderboard</CardTitle>
-              <CardDescription>Top performing teams this month</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {leaderboard.map((team) => (
-                  <div key={team.rank} className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">
-                        {team.rank}
-                      </div>
-                      <div>
-                        <div className="font-medium">{team.team}</div>
-                        <div className="text-sm text-muted-foreground">
-                          {team.members} members
-                        </div>
-                      </div>
+          <TiltCard className="p-6 glass-card">
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-white">Team Leaderboard</h3>
+              <p className="text-metallic-200/60 text-sm">Top performing teams this month.</p>
+            </div>
+            <div className="space-y-3">
+              {leaderboard.map((team, i) => (
+                <motion.div
+                  key={team.rank}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.05 }}
+                  className={`flex items-center justify-between p-4 rounded-xl border transition-all duration-300 ${team.rank === 1 ? "bg-gradient-to-r from-yellow-500/10 to-transparent border-yellow-500/20" :
+                    team.rank === 2 ? "bg-gradient-to-r from-metallic-300/10 to-transparent border-metallic-300/20" :
+                      team.rank === 3 ? "bg-gradient-to-r from-orange-400/10 to-transparent border-orange-400/20" :
+                        "bg-white/5 border-white/5 hover:bg-white/10"
+                    }`}
+                >
+                  <div className="flex items-center space-x-4">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${team.rank === 1 ? "bg-yellow-500 text-black" :
+                      team.rank === 2 ? "bg-metallic-300 text-black" :
+                        team.rank === 3 ? "bg-orange-400 text-black" :
+                          "bg-white/10 text-white"
+                      }`}>
+                      {team.rank}
                     </div>
-                    <div className="flex items-center space-x-4">
-                      <div className="text-right">
-                        <div className="font-medium">{team.co2Saved} tons</div>
-                        <div className="text-xs text-muted-foreground">CO₂ saved</div>
+                    <div>
+                      <div className="font-medium text-white flex items-center gap-2">
+                        {team.team}
+                        {team.rank <= 3 && <Trophy className={`w-3 h-3 ${team.rank === 1 ? "text-yellow-500" :
+                          team.rank === 2 ? "text-metallic-300" :
+                            "text-orange-400"
+                          }`} />}
                       </div>
-                      <div className="flex items-center">
-                        {team.trend === "up" ? (
-                          <TrendingUp className="w-4 h-4 text-green-600" />
-                        ) : (
-                          <TrendingUp className="w-4 h-4 text-red-600 rotate-180" />
-                        )}
+                      <div className="text-sm text-metallic-200/60">
+                        {team.members} members
                       </div>
                     </div>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+                  <div className="flex items-center space-x-6">
+                    <div className="text-right">
+                      <div className="font-bold text-white">{team.co2Saved} tons</div>
+                      <div className="text-xs text-metallic-200/40">CO₂ saved</div>
+                    </div>
+                    <div className={`p-2 rounded-full ${team.trend === "up" ? "bg-emerald-500/10 text-emerald-400" : "bg-rose-500/10 text-rose-400"
+                      }`}>
+                      {team.trend === "up" ? (
+                        <TrendingUp className="w-4 h-4" />
+                      ) : (
+                        <TrendingUp className="w-4 h-4 rotate-180" />
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </TiltCard>
         </TabsContent>
 
         <TabsContent value="discover" className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card className="group hover:shadow-lg transition-all duration-300">
-              <CardHeader>
-                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <Users className="w-5 h-5 text-primary" />
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+              <TiltCard className="p-6 glass-card h-full flex flex-col group hover:border-metallic-500/30 transition-colors">
+                <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <Users className="w-6 h-6 text-blue-400" />
                 </div>
-                <CardTitle>Public Teams</CardTitle>
-                <CardDescription>Join teams open to everyone</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button variant="outline" className="w-full">
+                <h3 className="text-lg font-bold text-white mb-2">Public Teams</h3>
+                <p className="text-sm text-metallic-200/60 mb-6 flex-1">Find and join open teams in your area or industry to collaborate on sustainability goals.</p>
+                <Button variant="outline" className="w-full border-white/10 hover:bg-white/5 text-metallic-200">
                   Browse Teams
                 </Button>
-              </CardContent>
-            </Card>
+              </TiltCard>
+            </motion.div>
 
-            <Card className="group hover:shadow-lg transition-all duration-300">
-              <CardHeader>
-                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <BarChart3 className="w-5 h-5 text-primary" />
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+              <TiltCard className="p-6 glass-card h-full flex flex-col group hover:border-metallic-500/30 transition-colors">
+                <div className="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <BarChart3 className="w-6 h-6 text-purple-400" />
                 </div>
-                <CardTitle>Team Templates</CardTitle>
-                <CardDescription>Pre-configured team setups</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button variant="outline" className="w-full">
+                <h3 className="text-lg font-bold text-white mb-2">Team Templates</h3>
+                <p className="text-sm text-metallic-200/60 mb-6 flex-1">Quickly start a new team with pre-configured goals, challenges, and structures.</p>
+                <Button variant="outline" className="w-full border-white/10 hover:bg-white/5 text-metallic-200">
                   View Templates
                 </Button>
-              </CardContent>
-            </Card>
+              </TiltCard>
+            </motion.div>
 
-            <Card className="group hover:shadow-lg transition-all duration-300">
-              <CardHeader>
-                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <Award className="w-5 h-5 text-primary" />
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+              <TiltCard className="p-6 glass-card h-full flex flex-col group hover:border-metallic-500/30 transition-colors">
+                <div className="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <Target className="w-6 h-6 text-emerald-400" />
                 </div>
-                <CardTitle>Team Challenges</CardTitle>
-                <CardDescription>Compete in sustainability challenges</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button variant="outline" className="w-full">
+                <h3 className="text-lg font-bold text-white mb-2">Team Challenges</h3>
+                <p className="text-sm text-metallic-200/60 mb-6 flex-1">Compete in time-limited sustainability challenges to earn unique badges and rewards.</p>
+                <Button variant="outline" className="w-full border-white/10 hover:bg-white/5 text-metallic-200">
                   Join Challenges
                 </Button>
-              </CardContent>
-            </Card>
+              </TiltCard>
+            </motion.div>
           </div>
         </TabsContent>
       </Tabs>
     </div>
-  );
+  )
 }

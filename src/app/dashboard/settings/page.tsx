@@ -1,481 +1,142 @@
-"use client"
+"use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { 
-  User, 
-  Bell, 
-  Shield, 
-  Globe, 
-  Save,
-  Eye,
-  EyeOff,
-  Mail,
-  Phone,
-  MapPin,
-  Calendar,
-  Lock,
-  Key,
-  Trash2
-} from "lucide-react"
+import { motion } from "framer-motion";
+import { TiltCard } from "@/components/ui/TiltCard";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Separator } from "@/components/ui/separator";
+import { User, Bell, Lock, Globe } from "lucide-react";
+import { ImageMaskedText } from "@/components/ui/image-masked-text";
 
-export default function Settings() {
-  return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-    <div>
-          <h1 className="text-3xl font-bold text-foreground">Settings</h1>
-          <p className="text-muted-foreground">Manage your account settings and preferences</p>
+import { toast } from "sonner";
+
+export default function SettingsPage() {
+    const handleSaveProfile = () => {
+        toast.success("Profile updated successfully", {
+            description: "Your changes have been saved to your profile.",
+        });
+    };
+
+    const handleUpdatePassword = () => {
+        toast.success("Password updated", {
+            description: "Your password has been changed securely.",
+        });
+    };
+
+    return (
+        <div className="space-y-8 max-w-4xl">
+            <div>
+                <ImageMaskedText
+                    text="Settings"
+                    imageSrc="/hero-bg.png"
+                    className="text-3xl font-bold mb-2 tracking-tighter"
+                />
+                <p className="text-metallic-200/60">Manage your account and preferences.</p>
+            </div>
+
+            {/* Profile Settings */}
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+            >
+                <TiltCard className="p-6 glass-card">
+                    <div className="flex items-center gap-3 mb-6">
+                        <User className="w-5 h-5 text-metallic-400" />
+                        <h2 className="text-xl font-semibold text-white">Profile</h2>
+                    </div>
+                    <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                                <Label htmlFor="firstName" className="text-metallic-200">First Name</Label>
+                                <Input id="firstName" placeholder="John" className="bg-white/5 border-white/10 text-white" />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="lastName" className="text-metallic-200">Last Name</Label>
+                                <Input id="lastName" placeholder="Doe" className="bg-white/5 border-white/10 text-white" />
+                            </div>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="email" className="text-metallic-200">Email</Label>
+                            <Input id="email" type="email" placeholder="john@example.com" className="bg-white/5 border-white/10 text-white" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="company" className="text-metallic-200">Company</Label>
+                            <Input id="company" placeholder="Acme Inc." className="bg-white/5 border-white/10 text-white" />
+                        </div>
+                        <Button onClick={handleSaveProfile} className="bg-metallic-600 hover:bg-metallic-500 text-white">Save Changes</Button>
+                    </div>
+                </TiltCard>
+            </motion.div>
+
+            {/* Notifications */}
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+            >
+                <TiltCard className="p-6 glass-card">
+                    <div className="flex items-center gap-3 mb-6">
+                        <Bell className="w-5 h-5 text-metallic-400" />
+                        <h2 className="text-xl font-semibold text-white">Notifications</h2>
+                    </div>
+                    <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="font-medium text-white">Email Notifications</p>
+                                <p className="text-sm text-metallic-200/60">Receive updates via email</p>
+                            </div>
+                            <Switch />
+                        </div>
+                        <Separator className="bg-white/10" />
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="font-medium text-white">Weekly Reports</p>
+                                <p className="text-sm text-metallic-200/60">Get weekly sustainability summaries</p>
+                            </div>
+                            <Switch defaultChecked />
+                        </div>
+                        <Separator className="bg-white/10" />
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <p className="font-medium text-white">Goal Reminders</p>
+                                <p className="text-sm text-metallic-200/60">Reminders when approaching goals</p>
+                            </div>
+                            <Switch defaultChecked />
+                        </div>
+                    </div>
+                </TiltCard>
+            </motion.div>
+
+            {/* Security */}
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+            >
+                <TiltCard className="p-6 glass-card">
+                    <div className="flex items-center gap-3 mb-6">
+                        <Lock className="w-5 h-5 text-metallic-400" />
+                        <h2 className="text-xl font-semibold text-white">Security</h2>
+                    </div>
+                    <div className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="currentPassword" className="text-metallic-200">Current Password</Label>
+                            <Input id="currentPassword" type="password" className="bg-white/5 border-white/10 text-white" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="newPassword" className="text-metallic-200">New Password</Label>
+                            <Input id="newPassword" type="password" className="bg-white/5 border-white/10 text-white" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="confirmPassword" className="text-metallic-200">Confirm Password</Label>
+                            <Input id="confirmPassword" type="password" className="bg-white/5 border-white/10 text-white" />
+                        </div>
+                        <Button onClick={handleUpdatePassword} className="bg-metallic-600 hover:bg-metallic-500 text-white">Update Password</Button>
+                    </div>
+                </TiltCard>
+            </motion.div>
         </div>
-        <Button>
-          <Save className="w-4 h-4 mr-2" />
-          Save Changes
-        </Button>
-      </div>
-
-      {/* Main Settings Tabs */}
-      <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="profile">Profile</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
-          <TabsTrigger value="privacy">Privacy</TabsTrigger>
-          <TabsTrigger value="security">Security</TabsTrigger>
-          <TabsTrigger value="preferences">Preferences</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="profile" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Profile Information</CardTitle>
-              <CardDescription>Update your personal information and contact details</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">First Name</label>
-                  <input 
-                    type="text" 
-                    defaultValue="John" 
-                    className="w-full px-3 py-2 border border-input rounded-md bg-background"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Last Name</label>
-                  <input 
-                    type="text" 
-                    defaultValue="Doe" 
-                    className="w-full px-3 py-2 border border-input rounded-md bg-background"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Email Address</label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <input 
-                    type="email" 
-                    defaultValue="john.doe@example.com" 
-                    className="w-full pl-10 pr-3 py-2 border border-input rounded-md bg-background"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Phone Number</label>
-                <div className="relative">
-                  <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <input 
-                    type="tel" 
-                    defaultValue="+1 (555) 123-4567" 
-                    className="w-full pl-10 pr-3 py-2 border border-input rounded-md bg-background"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Location</label>
-                <div className="relative">
-                  <MapPin className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <input 
-                    type="text" 
-                    defaultValue="San Francisco, CA" 
-                    className="w-full pl-10 pr-3 py-2 border border-input rounded-md bg-background"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Date of Birth</label>
-                <div className="relative">
-                  <Calendar className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <input 
-                    type="date" 
-                    defaultValue="1990-01-15" 
-                    className="w-full pl-10 pr-3 py-2 border border-input rounded-md bg-background"
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Profile Picture</CardTitle>
-              <CardDescription>Upload a new profile picture</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center space-x-4">
-                <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center">
-                  <User className="w-10 h-10 text-muted-foreground" />
-                </div>
-                <div className="space-y-2">
-                  <Button variant="outline">Upload New Photo</Button>
-                  <p className="text-sm text-muted-foreground">JPG, PNG or GIF. Max size 2MB.</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="notifications" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Notification Preferences</CardTitle>
-              <CardDescription>Choose how you want to be notified about your carbon footprint</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-            <div>
-                    <div className="font-medium">Email Notifications</div>
-                    <div className="text-sm text-muted-foreground">Receive updates via email</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Enabled
-                  </Button>
-            </div>
-
-                <div className="flex items-center justify-between">
-            <div>
-                    <div className="font-medium">Weekly Reports</div>
-                    <div className="text-sm text-muted-foreground">Get weekly carbon footprint summaries</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Enabled
-                  </Button>
-            </div>
-
-                <div className="flex items-center justify-between">
-            <div>
-                    <div className="font-medium">Goal Reminders</div>
-                    <div className="text-sm text-muted-foreground">Reminders about your sustainability goals</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Enabled
-                  </Button>
-            </div>
-
-                <div className="flex items-center justify-between">
-            <div>
-                    <div className="font-medium">Offset Opportunities</div>
-                    <div className="text-sm text-muted-foreground">New carbon offset project notifications</div>
-            </div>
-                  <Button variant="outline" size="sm">
-                    <EyeOff className="w-4 h-4 mr-2" />
-                    Disabled
-                  </Button>
-        </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium">Achievement Badges</div>
-                    <div className="text-sm text-muted-foreground">Notifications when you earn new badges</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Enabled
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="privacy" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Privacy Settings</CardTitle>
-              <CardDescription>Control how your data is used and shared</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                    <div className="font-medium">Data Sharing</div>
-                    <div className="text-sm text-muted-foreground">Allow anonymous data sharing for research</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Enabled
-                  </Button>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium">Public Profile</div>
-                    <div className="text-sm text-muted-foreground">Make your profile visible to other users</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <EyeOff className="w-4 h-4 mr-2" />
-                    Disabled
-                  </Button>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium">Analytics Tracking</div>
-                    <div className="text-sm text-muted-foreground">Help improve the app with usage analytics</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Enabled
-                  </Button>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium">Marketing Communications</div>
-                    <div className="text-sm text-muted-foreground">Receive promotional emails and updates</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <EyeOff className="w-4 h-4 mr-2" />
-                    Disabled
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Data Export & Deletion</CardTitle>
-              <CardDescription>Manage your personal data</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-medium">Export Data</div>
-                  <div className="text-sm text-muted-foreground">Download a copy of your data</div>
-                </div>
-                <Button variant="outline">Export Data</Button>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <div>
-                  <div className="font-medium">Delete Account</div>
-                  <div className="text-sm text-muted-foreground">Permanently delete your account and data</div>
-                </div>
-                <Button variant="destructive">
-                  <Trash2 className="w-4 h-4 mr-2" />
-                  Delete Account
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="security" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Password & Security</CardTitle>
-              <CardDescription>Manage your account security settings</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Current Password</label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <input 
-                    type="password" 
-                    className="w-full pl-10 pr-3 py-2 border border-input rounded-md bg-background"
-                    placeholder="Enter current password"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium">New Password</label>
-                <div className="relative">
-                  <Key className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <input 
-                    type="password" 
-                    className="w-full pl-10 pr-3 py-2 border border-input rounded-md bg-background"
-                    placeholder="Enter new password"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Confirm New Password</label>
-                <div className="relative">
-                  <Key className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <input 
-                    type="password" 
-                    className="w-full pl-10 pr-3 py-2 border border-input rounded-md bg-background"
-                    placeholder="Confirm new password"
-                  />
-                </div>
-            </div>
-
-              <Button>Update Password</Button>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Two-Factor Authentication</CardTitle>
-              <CardDescription>Add an extra layer of security to your account</CardDescription>
-            </CardHeader>
-            <CardContent>
-            <div className="flex items-center justify-between">
-              <div>
-                  <div className="font-medium">2FA Status</div>
-                  <div className="text-sm text-muted-foreground">Two-factor authentication is currently disabled</div>
-                </div>
-                <Button variant="outline">Enable 2FA</Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Active Sessions</CardTitle>
-              <CardDescription>Manage your active login sessions</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 border rounded-lg">
-                  <div>
-                    <div className="font-medium">Current Session</div>
-                    <div className="text-sm text-muted-foreground">Chrome on macOS • San Francisco, CA</div>
-                    <div className="text-xs text-muted-foreground">Last active: Now</div>
-                  </div>
-                  <Badge variant="default">Active</Badge>
-                </div>
-
-                <div className="flex items-center justify-between p-4 border rounded-lg">
-                  <div>
-                    <div className="font-medium">Mobile App</div>
-                    <div className="text-sm text-muted-foreground">iOS App • San Francisco, CA</div>
-                    <div className="text-xs text-muted-foreground">Last active: 2 hours ago</div>
-                  </div>
-                  <Button variant="outline" size="sm">Revoke</Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="preferences" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>App Preferences</CardTitle>
-              <CardDescription>Customize your CarbonGreen experience</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Language</label>
-                  <select className="w-full px-3 py-2 border border-input rounded-md bg-background">
-                    <option>English (US)</option>
-                    <option>Spanish</option>
-                    <option>French</option>
-                    <option>German</option>
-                  </select>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Time Zone</label>
-                  <select className="w-full px-3 py-2 border border-input rounded-md bg-background">
-                    <option>Pacific Time (PT)</option>
-                    <option>Eastern Time (ET)</option>
-                    <option>Central Time (CT)</option>
-                    <option>Mountain Time (MT)</option>
-                  </select>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Units</label>
-                  <select className="w-full px-3 py-2 border border-input rounded-md bg-background">
-                    <option>Metric (kg, km, °C)</option>
-                    <option>Imperial (lbs, miles, °F)</option>
-                  </select>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Currency</label>
-                  <select className="w-full px-3 py-2 border border-input rounded-md bg-background">
-                    <option>USD ($)</option>
-                    <option>EUR (€)</option>
-                    <option>GBP (£)</option>
-                    <option>CAD (C$)</option>
-                  </select>
-            </div>
-          </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Dashboard Preferences</CardTitle>
-              <CardDescription>Customize your dashboard layout and widgets</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium">Show Quick Actions</div>
-                    <div className="text-sm text-muted-foreground">Display quick action buttons on dashboard</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Enabled
-                  </Button>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium">Show Recent Activity</div>
-                    <div className="text-sm text-muted-foreground">Display recent activities on dashboard</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Enabled
-                  </Button>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium">Show Achievements</div>
-                    <div className="text-sm text-muted-foreground">Display achievement badges on dashboard</div>
-                  </div>
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-2" />
-                    Enabled
-                  </Button>
-        </div>
-      </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
-    </div>
-  );
+    );
 }

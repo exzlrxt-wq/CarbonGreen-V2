@@ -1,20 +1,32 @@
 import * as React from "react"
-
 import { cn } from "@/lib/utils"
 
 const Card = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "rounded-lg border bg-card text-card-foreground shadow-sm",
-      className
-    )}
-    {...props}
-  />
-))
+  React.HTMLAttributes<HTMLDivElement> & { variant?: 'glass' | 'solid', hoverEffect?: boolean }
+>(({ className, variant = 'glass', hoverEffect = false, ...props }, ref) => {
+  const variants = {
+    glass: "bg-glass-100 backdrop-blur-xl border border-glass-border shadow-2xl",
+    solid: "bg-[#111] border border-white/10",
+  };
+
+  const hoverStyles = hoverEffect
+    ? "hover:bg-glass-200 hover:scale-[1.02] hover:shadow-neon-blue/10 hover:border-neon-blue/30 transition-all duration-300"
+    : "transition-all duration-300";
+
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "rounded-3xl text-card-foreground",
+        variants[variant],
+        hoverStyles,
+        className
+      )}
+      {...props}
+    />
+  )
+})
 Card.displayName = "Card"
 
 const CardHeader = React.forwardRef<
@@ -36,7 +48,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-2xl font-semibold leading-none tracking-tight",
+      "text-2xl font-semibold leading-none tracking-tight text-white",
       className
     )}
     {...props}

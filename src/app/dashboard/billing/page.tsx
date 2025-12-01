@@ -1,20 +1,24 @@
 "use client"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { motion } from "framer-motion"
+import { TiltCard } from "@/components/ui/TiltCard"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { 
-  CreditCard, 
-  Download, 
-  Plus, 
-  CheckCircle, 
+import {
+  CreditCard,
+  Download,
+  Plus,
+  CheckCircle,
   AlertCircle,
   Calendar,
   DollarSign,
   Receipt,
-  Settings
+  Settings,
+  ShieldCheck,
+  Zap
 } from "lucide-react"
+import { ImageMaskedText } from "@/components/ui/image-masked-text"
 
 export default function Billing() {
   const currentPlan = {
@@ -46,17 +50,21 @@ export default function Billing() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Billing & Payments</h1>
-          <p className="text-muted-foreground">Manage your subscription, payments, and carbon offset investments</p>
+          <ImageMaskedText
+            text="Billing & Payments"
+            imageSrc="/hero-bg.png"
+            className="text-3xl font-bold mb-2 tracking-tighter"
+          />
+          <p className="text-metallic-200/60">Manage your subscription, payments, and carbon offset investments.</p>
         </div>
         <div className="flex items-center space-x-2">
-          <Button variant="outline">
+          <Button variant="outline" className="border-white/10 hover:bg-white/5 text-metallic-200">
             <Download className="w-4 h-4 mr-2" />
             Download Invoice
           </Button>
-          <Button>
+          <Button className="bg-metallic-600 hover:bg-metallic-500 text-white border-none">
             <Plus className="w-4 h-4 mr-2" />
             Add Payment Method
           </Button>
@@ -64,290 +72,307 @@ export default function Billing() {
       </div>
 
       {/* Current Plan */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle>Current Plan</CardTitle>
-              <CardDescription>Your active subscription details</CardDescription>
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+        <TiltCard className="p-8 glass-card relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-4">
+            <div className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-xs font-medium text-emerald-400">Active Subscription</span>
             </div>
-            <Badge variant="default" className="bg-green-100 text-green-800">
-              <CheckCircle className="w-3 h-3 mr-1" />
-              Active
-            </Badge>
           </div>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div>
-              <div className="text-2xl font-bold text-primary">{currentPlan.name}</div>
-              <div className="text-3xl font-bold text-foreground mt-2">
-                {currentPlan.price}
-                <span className="text-lg font-normal text-muted-foreground">/{currentPlan.period}</span>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-lg font-medium text-metallic-200">Current Plan</h3>
+                <div className="text-4xl font-bold text-white mt-2">{currentPlan.name}</div>
               </div>
-              <div className="text-sm text-muted-foreground mt-1">Next billing: February 15, 2024</div>
+              <div className="flex items-baseline gap-1">
+                <span className="text-3xl font-bold text-emerald-400">{currentPlan.price}</span>
+                <span className="text-metallic-200/60">{currentPlan.period}</span>
+              </div>
+              <p className="text-sm text-metallic-200/60 flex items-center gap-2">
+                <Calendar className="w-4 h-4" />
+                Next billing: February 15, 2024
+              </p>
             </div>
-            
-            <div className="md:col-span-2">
-              <div className="space-y-2">
-                <h4 className="font-medium">Plan Features</h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+
+            <div className="md:col-span-2 space-y-6">
+              <div>
+                <h4 className="font-medium text-white mb-4 flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-yellow-400" />
+                  Plan Features
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {currentPlan.features.map((feature, index) => (
-                    <div key={index} className="flex items-center space-x-2 text-sm">
-                      <CheckCircle className="w-4 h-4 text-green-600" />
+                    <div key={index} className="flex items-center space-x-3 text-sm text-metallic-100 bg-white/5 p-3 rounded-lg border border-white/5">
+                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
                       <span>{feature}</span>
                     </div>
                   ))}
                 </div>
               </div>
+
+              <div className="flex flex-wrap gap-4 pt-4 border-t border-white/10">
+                <Button variant="outline" className="border-white/10 hover:bg-white/5 text-metallic-200">
+                  <Settings className="w-4 h-4 mr-2" />
+                  Change Plan
+                </Button>
+                <Button variant="ghost" className="text-rose-400 hover:text-rose-300 hover:bg-rose-500/10">
+                  <AlertCircle className="w-4 h-4 mr-2" />
+                  Cancel Subscription
+                </Button>
+              </div>
             </div>
           </div>
-          
-          <div className="flex items-center space-x-4 mt-6 pt-6 border-t">
-            <Button variant="outline">
-              <Settings className="w-4 h-4 mr-2" />
-              Change Plan
-            </Button>
-            <Button variant="outline">
-              <AlertCircle className="w-4 h-4 mr-2" />
-              Cancel Subscription
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+        </TiltCard>
+      </motion.div>
 
       {/* Main Content Tabs */}
       <Tabs defaultValue="overview" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="invoices">Invoices</TabsTrigger>
-          <TabsTrigger value="payment-methods">Payment Methods</TabsTrigger>
-          <TabsTrigger value="carbon-offsets">Carbon Offsets</TabsTrigger>
+        <TabsList className="bg-white/5 border border-white/10 p-1">
+          <TabsTrigger value="overview" className="data-[state=active]:bg-metallic-600 data-[state=active]:text-white">Overview</TabsTrigger>
+          <TabsTrigger value="invoices" className="data-[state=active]:bg-metallic-600 data-[state=active]:text-white">Invoices</TabsTrigger>
+          <TabsTrigger value="payment-methods" className="data-[state=active]:bg-metallic-600 data-[state=active]:text-white">Payment Methods</TabsTrigger>
+          <TabsTrigger value="carbon-offsets" className="data-[state=active]:bg-metallic-600 data-[state=active]:text-white">Carbon Offsets</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Spent</CardTitle>
-                <DollarSign className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-primary">$359.88</div>
-                <p className="text-xs text-muted-foreground">This year</p>
-              </CardContent>
-            </Card>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+              <TiltCard className="p-6 glass-card">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="p-3 rounded-xl bg-blue-500/10 text-blue-400">
+                    <DollarSign className="w-6 h-6" />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm text-metallic-200/60">Total Spent (YTD)</p>
+                  <h3 className="text-2xl font-bold text-white mt-1">$359.88</h3>
+                </div>
+              </TiltCard>
+            </motion.div>
 
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Carbon Offsets</CardTitle>
-                <Receipt className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-primary">$105.00</div>
-                <p className="text-xs text-muted-foreground">Total invested</p>
-              </CardContent>
-            </Card>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+              <TiltCard className="p-6 glass-card">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400">
+                    <Receipt className="w-6 h-6" />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm text-metallic-200/60">Carbon Offsets</p>
+                  <h3 className="text-2xl font-bold text-white mt-1">$105.00</h3>
+                </div>
+              </TiltCard>
+            </motion.div>
 
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Next Payment</CardTitle>
-                <Calendar className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-primary">$29.99</div>
-                <p className="text-xs text-muted-foreground">Due Feb 15, 2024</p>
-              </CardContent>
-            </Card>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+              <TiltCard className="p-6 glass-card">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="p-3 rounded-xl bg-amber-500/10 text-amber-400">
+                    <Calendar className="w-6 h-6" />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm text-metallic-200/60">Next Payment</p>
+                  <h3 className="text-2xl font-bold text-white mt-1">$29.99</h3>
+                  <p className="text-xs text-metallic-200/40 mt-1">Due Feb 15, 2024</p>
+                </div>
+              </TiltCard>
+            </motion.div>
 
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Payment Methods</CardTitle>
-                <CreditCard className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-primary">2</div>
-                <p className="text-xs text-muted-foreground">Active cards</p>
-              </CardContent>
-            </Card>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
+              <TiltCard className="p-6 glass-card">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="p-3 rounded-xl bg-purple-500/10 text-purple-400">
+                    <CreditCard className="w-6 h-6" />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm text-metallic-200/60">Payment Methods</p>
+                  <h3 className="text-2xl font-bold text-white mt-1">2 Active</h3>
+                </div>
+              </TiltCard>
+            </motion.div>
           </div>
 
           {/* Recent Activity */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Recent Activity</CardTitle>
-              <CardDescription>Your latest billing and payment activities</CardDescription>
-            </CardHeader>
-            <CardContent>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
+            <TiltCard className="p-6 glass-card">
+              <h3 className="text-lg font-semibold text-white mb-6">Recent Activity</h3>
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 border rounded-lg">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-emerald-400" />
+                    </div>
                     <div>
-                      <div className="font-medium">Subscription renewed</div>
-                      <div className="text-sm text-muted-foreground">January 15, 2024</div>
+                      <div className="font-medium text-white">Subscription renewed</div>
+                      <div className="text-sm text-metallic-200/60">January 15, 2024</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-medium">$29.99</div>
-                    <Badge variant="default" className="text-xs">Paid</Badge>
+                    <div className="font-medium text-white">$29.99</div>
+                    <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">Paid</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-4 border rounded-lg">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                      <ShieldCheck className="w-5 h-5 text-blue-400" />
+                    </div>
                     <div>
-                      <div className="font-medium">Carbon offset purchased</div>
-                      <div className="text-sm text-muted-foreground">January 10, 2024</div>
+                      <div className="font-medium text-white">Carbon offset purchased</div>
+                      <div className="text-sm text-metallic-200/60">January 10, 2024</div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-medium">$25.00</div>
-                    <Badge variant="default" className="text-xs">Completed</Badge>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between p-4 border rounded-lg">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <div>
-                      <div className="font-medium">Payment method updated</div>
-                      <div className="text-sm text-muted-foreground">January 5, 2024</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-medium">-</div>
-                    <Badge variant="secondary" className="text-xs">Updated</Badge>
+                    <div className="font-medium text-white">$25.00</div>
+                    <span className="text-xs text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-full">Completed</span>
                   </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </TiltCard>
+          </motion.div>
         </TabsContent>
 
         <TabsContent value="invoices" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Invoice History</CardTitle>
-              <CardDescription>Download and view your past invoices</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {invoices.map((invoice) => (
-                  <div key={invoice.id} className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center space-x-4">
-                      <Receipt className="w-5 h-5 text-muted-foreground" />
-                      <div>
-                        <div className="font-medium">Invoice {invoice.id}</div>
-                        <div className="text-sm text-muted-foreground">{invoice.date}</div>
-                      </div>
+          <TiltCard className="p-6 glass-card">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-semibold text-white">Invoice History</h3>
+              <Button variant="outline" size="sm" className="border-white/10 hover:bg-white/5 text-metallic-200">
+                <Download className="w-4 h-4 mr-2" />
+                Download All
+              </Button>
+            </div>
+            <div className="space-y-3">
+              {invoices.map((invoice, i) => (
+                <motion.div
+                  key={invoice.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5 hover:bg-white/10 transition-colors"
+                >
+                  <div className="flex items-center space-x-4">
+                    <div className="p-2 bg-metallic-500/10 rounded-lg text-metallic-300">
+                      <Receipt className="w-5 h-5" />
                     </div>
-                    <div className="flex items-center space-x-4">
-                      <div className="text-right">
-                        <div className="font-medium">{invoice.amount}</div>
-                        <Badge variant={invoice.status === "paid" ? "default" : "destructive"} className="text-xs">
-                          {invoice.status}
-                        </Badge>
-                      </div>
-                      <Button variant="outline" size="sm">
-                        <Download className="w-4 h-4 mr-2" />
-                        Download
-                      </Button>
+                    <div>
+                      <div className="font-medium text-white">Invoice {invoice.id}</div>
+                      <div className="text-sm text-metallic-200/60">{invoice.date}</div>
                     </div>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+                  <div className="flex items-center space-x-4">
+                    <div className="text-right">
+                      <div className="font-medium text-white">{invoice.amount}</div>
+                      <span className={`text-xs px-2 py-0.5 rounded-full ${invoice.status === "paid" ? "bg-emerald-500/10 text-emerald-400" : "bg-rose-500/10 text-rose-400"
+                        }`}>
+                        {invoice.status}
+                      </span>
+                    </div>
+                    <Button variant="ghost" size="icon" className="text-metallic-200 hover:text-white hover:bg-white/10">
+                      <Download className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </TiltCard>
         </TabsContent>
 
         <TabsContent value="payment-methods" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Payment Methods</CardTitle>
-              <CardDescription>Manage your saved payment methods</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {paymentMethods.map((method, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center space-x-4">
-                      <CreditCard className="w-5 h-5 text-muted-foreground" />
-                      <div>
-                        <div className="font-medium">{method.type} •••• {method.last4}</div>
-                        <div className="text-sm text-muted-foreground">Expires {method.expiry}</div>
-                      </div>
+          <TiltCard className="p-6 glass-card">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-semibold text-white">Payment Methods</h3>
+              <Button size="sm" className="bg-metallic-600 hover:bg-metallic-500 text-white border-none">
+                <Plus className="w-4 h-4 mr-2" />
+                Add New
+              </Button>
+            </div>
+            <div className="space-y-4">
+              {paymentMethods.map((method, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5 hover:border-white/10 transition-colors"
+                >
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-8 bg-white/10 rounded flex items-center justify-center">
+                      <CreditCard className="w-5 h-5 text-white" />
                     </div>
-                    <div className="flex items-center space-x-2">
-                      {method.isDefault && (
-                        <Badge variant="default" className="text-xs">Default</Badge>
-                      )}
-                      <Button variant="outline" size="sm">
-                        Edit
-                      </Button>
-                      <Button variant="outline" size="sm">
-                        Remove
-                      </Button>
+                    <div>
+                      <div className="font-medium text-white flex items-center gap-2">
+                        {method.type} •••• {method.last4}
+                        {method.isDefault && (
+                          <span className="text-xs bg-metallic-500/20 text-metallic-300 px-2 py-0.5 rounded-full">Default</span>
+                        )}
+                      </div>
+                      <div className="text-sm text-metallic-200/60">Expires {method.expiry}</div>
                     </div>
                   </div>
-                ))}
-              </div>
-              
-              <div className="mt-6 pt-6 border-t">
-                <Button>
-                  <Plus className="w-4 h-4 mr-2" />
-                  Add New Payment Method
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+                  <div className="flex items-center space-x-2">
+                    <Button variant="ghost" size="sm" className="text-metallic-200 hover:text-white hover:bg-white/10">
+                      Edit
+                    </Button>
+                    <Button variant="ghost" size="sm" className="text-rose-400 hover:text-rose-300 hover:bg-rose-500/10">
+                      Remove
+                    </Button>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </TiltCard>
         </TabsContent>
 
         <TabsContent value="carbon-offsets" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Carbon Offset Investments</CardTitle>
-              <CardDescription>Track your environmental impact investments</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {carbonOffsets.map((offset, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                        <CheckCircle className="w-5 h-5 text-green-600" />
-                      </div>
-                      <div>
-                        <div className="font-medium">{offset.project}</div>
-                        <div className="text-sm text-muted-foreground">{offset.date}</div>
-                      </div>
+          <TiltCard className="p-6 glass-card">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-semibold text-white">Carbon Offset Investments</h3>
+              <Button size="sm" className="bg-metallic-600 hover:bg-metallic-500 text-white border-none">
+                <Plus className="w-4 h-4 mr-2" />
+                Invest Now
+              </Button>
+            </div>
+            <div className="space-y-4">
+              {carbonOffsets.map((offset, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5 hover:bg-white/10 transition-colors"
+                >
+                  <div className="flex items-center space-x-4">
+                    <div className="w-10 h-10 bg-emerald-500/10 rounded-lg flex items-center justify-center">
+                      <CheckCircle className="w-5 h-5 text-emerald-400" />
                     </div>
-                    <div className="flex items-center space-x-4">
-                      <div className="text-right">
-                        <div className="font-medium">{offset.amount}</div>
-                        <Badge variant="default" className="text-xs">
-                          {offset.status}
-                        </Badge>
-                      </div>
-                      <Button variant="outline" size="sm">
-                        View Details
-                      </Button>
+                    <div>
+                      <div className="font-medium text-white">{offset.project}</div>
+                      <div className="text-sm text-metallic-200/60">{offset.date}</div>
                     </div>
                   </div>
-                ))}
-              </div>
-              
-              <div className="mt-6 pt-6 border-t">
-                <Button>
-                  <Plus className="w-4 h-4 mr-2" />
-                  Invest in Carbon Offsets
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+                  <div className="flex items-center space-x-4">
+                    <div className="text-right">
+                      <div className="font-medium text-white">{offset.amount}</div>
+                      <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                        {offset.status}
+                      </span>
+                    </div>
+                    <Button variant="ghost" size="sm" className="text-metallic-200 hover:text-white hover:bg-white/10">
+                      Details
+                    </Button>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </TiltCard>
         </TabsContent>
       </Tabs>
     </div>
-  );
+  )
 }
